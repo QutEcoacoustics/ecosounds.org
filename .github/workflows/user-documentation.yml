@@ -1,0 +1,30 @@
+name: Publish user documentation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/user-documentation.yml
+      - user_documentation/**
+  repository_dispatch:
+    types:
+      - user-documentation-updated
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: user-documentation
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    uses: QutEcoacoustics/workbench/.github/workflows/publish-user-documentation.yml@main
+    with:
+      config_path: user_documentation/config.yaml
+      workbench_ref: ${{ github.event.client_payload.workbench_ref || 'main' }}
+      netlify_site_id: ${{ vars.USER_DOCUMENTATION_NETLIFY_SITE_ID }}
+    secrets:
+      netlify_auth_token: ${{ secrets.NETLIFY_AUTH_TOKEN }}

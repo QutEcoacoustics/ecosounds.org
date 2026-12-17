@@ -1,0 +1,10 @@
+# Add instance-specific settings here.
+theme: "user_documentation"
+baseURL: "https://docs.ecosounds.org/"
+title: "Ecosounds user documentation"
+params:
+  primary_color: "#00467f"
+  api_domain: "https://api.ecosounds.org"
+  client_domain: "https://www.ecosounds.org"
+  brand_article: ""
+  brand_name: "Ecosounds"
